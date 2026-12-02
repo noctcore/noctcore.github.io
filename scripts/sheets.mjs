@@ -34,7 +34,7 @@ export const sheets = [
     mark: 'eslint-plugins',
     form: 'passage',
     title: 'Catch bugs that compile.',
-    lead: 'Source passes three of the fifteen plugin families on its way to a clean lint run. Each report points at the exact place.',
+    lead: 'Source passes three of the sixteen plugin families on its way to a clean lint run. Each report points at the exact place.',
     alt: 'Source code passes the contracts, async-safety and security plugins on its way to a clean lint run. An unchecked fetch stops at contracts, a fetch with no timeout at async-safety, and shell interpolation at security.',
     diagram: {
       start: 'source',

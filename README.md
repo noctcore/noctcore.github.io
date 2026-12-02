@@ -10,7 +10,7 @@
 
 ## What it is
 
-One static page: what noctcore is, the two desktop apps, an index of every npm package with its install line, and a set of drawings that follow one change through the gates. It is plain HTML, CSS and a little JavaScript, built by one Node script with no dependencies.
+One static page: what noctcore is, the two apps, an index of every npm package with its install line, and a set of drawings that follow one change through the gates. It is plain HTML, CSS and a little JavaScript, built by one Node script with no dependencies.
 
 ## Build
 
