@@ -15,6 +15,7 @@ export const marks = {
     [12, 44, 16, 8], [12, 36, 8, 8], [36, 44, 16, 8], [44, 36, 8, 8], [28, 28, 8, 8],
   ],
   jobs: [[12, 28, 8, 8], [24, 12, 28, 8], [44, 20, 8, 24], [24, 44, 28, 8], [32, 28, 8, 8]],
+  uploads: [[12, 12, 16, 8], [36, 12, 16, 8], [12, 20, 8, 24], [44, 20, 8, 24], [12, 44, 40, 8], [28, 32, 8, 8]],
 };
 
 const DEPTH = 7;
@@ -113,7 +114,10 @@ export function passage(spec, markName, { label = 32, name = 36, end = 26, rowGa
     const last = index === gates.length - 1;
     const widths = stops.map((s) => mono(s, label));
     if (stops.length === 1) {
-      const side = last ? 1 : -1;
+      // As in the brand generator: the last of two or three steps leans in from
+      // the right; with four, the last block sits under the end label, so it
+      // leans in from the left like the others.
+      const side = last && gates.length < 4 ? 1 : -1;
       const sx = x + side * 76;
       const labelY = Math.max(56 + (gates.length - 1 - index) * rowGap, capY - 252);
       let lx = side < 0 ? sx - widths[0] * 0.5 : sx - widths[0] * 0.35;

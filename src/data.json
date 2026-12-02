@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "apps": [
     {
       "name": "Nightcore",
@@ -319,6 +319,49 @@
           "jobs",
           "0.1.0",
           "defineQueue, queue.add with a required dedupe, @Worker on JobHost, @Sweep, graceful shutdown and telemetry adapters."
+        ]
+      ]
+    },
+    {
+      "id": "uploads",
+      "mark": "uploads",
+      "name": "uploads",
+      "promise": "Only checked bytes land.",
+      "what": "Safe uploads for Node and NestJS with the dangerous defaults closed: a single-use grant per upload, checks that read a sealed copy the client cannot change, a content sniff and a fail-closed malware scan. A sweep removes what was never claimed.",
+      "status": "0.1.0 on npm, pre-1.0: pin an exact version",
+      "state": "shipped",
+      "install": "npm i @noctcore/uploads @noctcore/uploads-s3 @noctcore/uploads-redis",
+      "links": [
+        [
+          "Docs",
+          "https://noctcore.github.io/uploads/"
+        ],
+        [
+          "Repository",
+          "https://github.com/noctcore/uploads"
+        ]
+      ],
+      "note": "Needs Node 22, an S3 store (AWS S3, Cloudflare R2 or RustFS), Redis for grants and clamd to scan.",
+      "packages": [
+        [
+          "uploads",
+          "0.1.0",
+          "The core: policies, server-built keys, grants, the sniff, the seal, sweeps and boot refusals, with the clamd scanner as a subpath."
+        ],
+        [
+          "uploads-s3",
+          "0.1.0",
+          "The S3 store for AWS S3, Cloudflare R2 and RustFS, with the strongest presigned bind each store enforces."
+        ],
+        [
+          "uploads-redis",
+          "0.1.0",
+          "The grant store on ioredis: grants stored hashed and spent with one GETDEL."
+        ],
+        [
+          "uploads-nestjs",
+          "0.1.0",
+          "The NestJS module, the proxied upload route with CSRF left on, and the sweeps on @noctcore/jobs."
         ]
       ]
     }
