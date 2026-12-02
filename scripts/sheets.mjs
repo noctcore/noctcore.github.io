@@ -146,4 +146,30 @@ export const sheets = [
       ['JobHost', null, '@Worker(queue)', 'onFinalFailure once, on the attempt that ends the job', 'https://noctcore.github.io/jobs/guides/workers/'],
     ],
   },
+  {
+    id: 'uploads',
+    tab: 'Uploads',
+    subject: 'noctcore/uploads',
+    mark: 'uploads',
+    form: 'passage',
+    title: 'Only checked bytes land.',
+    lead: 'One upload on its way from intent to committed. Every grant works once, and every check reads a sealed copy the client can no longer change.',
+    alt: 'An upload intent passes the grant, the seal, the sniff and the scan and ends committed. A replayed grant stops at the grant, a renamed HTML file at the sniff and malware at the scan.',
+    diagram: {
+      start: 'intent',
+      end: 'committed',
+      gates: [
+        { name: 'grant', stops: ['replayed grant'] },
+        { name: 'seal' },
+        { name: 'sniff', stops: ['renamed HTML'] },
+        { name: 'scan', stops: ['malware'] },
+      ],
+    },
+    detail: [
+      ['grant', 'replayed grant', 'single-use grant', 'stored hashed, spent with one atomic take', 'https://noctcore.github.io/uploads/learn/attacks/#u7'],
+      ['seal', 'swapped bytes', 'sealed copy', 'copied to a server-built key, every read pinned to its ETag', 'https://noctcore.github.io/uploads/learn/attacks/#u4'],
+      ['sniff', 'renamed HTML', 'content sniff', 'the first 64 bytes decide the type', 'https://noctcore.github.io/uploads/learn/attacks/#u3'],
+      ['scan', 'malware', 'clamd scan', 'the whole copy, fail closed', 'https://noctcore.github.io/uploads/learn/attacks/#u9'],
+    ],
+  },
 ];
