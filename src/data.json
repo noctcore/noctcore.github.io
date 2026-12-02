@@ -1,39 +1,6 @@
 {
-  "checked": "2026-11-21",
+  "checked": "2026-12-02",
   "apps": [
-    {
-      "name": "Nysia",
-      "repo": "https://github.com/noctcore/nysia",
-      "what": "A terminal-first agentic development environment.",
-      "body": "Every tab is an agent or a shell session over a headless nysiad daemon that owns the terminals and the orchestration state, so the window can close or crash without interrupting a running agent. Tasks come from GitHub Issues and start in branch-keyed worktrees.",
-      "status": "In active development, v0.3",
-      "statusNote": "Projects and tasks work today; the worktree manager is planned for v0.4. No binary release yet.",
-      "state": "active",
-      "facts": [
-        [
-          "Milestone",
-          "v0.3, projects and tasks"
-        ],
-        [
-          "Get it",
-          "Build from source (Rust, Node 22.18+, pnpm 10)"
-        ],
-        [
-          "Built on",
-          "Tauri v2 and Rust, one binary that is both daemon and CLI"
-        ]
-      ],
-      "links": [
-        [
-          "Repository",
-          "https://github.com/noctcore/nysia"
-        ],
-        [
-          "Build from source",
-          "https://github.com/noctcore/nysia#development"
-        ]
-      ]
-    },
     {
       "name": "Nightcore",
       "repo": "https://github.com/noctcore/nightcore",
@@ -66,6 +33,35 @@
           "https://github.com/noctcore/nightcore"
         ]
       ]
+    },
+    {
+      "name": "Nysia",
+      "repo": "https://github.com/noctcore/nysia",
+      "what": "A terminal-first agentic development environment.",
+      "body": "Every tab is an agent or a shell session over a headless nysiad daemon that owns the terminals and the orchestration state, so the window can close or crash without interrupting a running agent. Tasks come from GitHub Issues and start in branch-keyed worktrees.",
+      "status": "Archived: no longer developed, source kept for code exploration only",
+      "statusNote": "The repository is archived on GitHub and read-only. It stopped at v0.3 (projects and tasks) and never had a binary release.",
+      "state": "archived",
+      "facts": [
+        [
+          "Final milestone",
+          "v0.3, projects and tasks"
+        ],
+        [
+          "Get it",
+          "Source only, no binary release"
+        ],
+        [
+          "Built on",
+          "Tauri v2 and Rust, one binary that is both daemon and CLI"
+        ]
+      ],
+      "links": [
+        [
+          "Repository",
+          "https://github.com/noctcore/nysia"
+        ]
+      ]
     }
   ],
   "families": [
@@ -75,7 +71,7 @@
       "name": "auth",
       "promise": "Auth you can read.",
       "what": "Authentication for TypeScript servers in the spirit of Lucia: sessions, Argon2id passwords, one-time tokens, throttling, CSRF and enumeration-safe flows over storage interfaces, one readable module per attack.",
-      "status": "Early development: 0.5 previews on npm, not for production yet",
+      "status": "Early development: 0.12 on npm, pre-1.0, not for production yet",
       "state": "preview",
       "install": "npm i @noctcore/auth @node-rs/argon2",
       "links": [
@@ -96,27 +92,27 @@
       "packages": [
         [
           "auth",
-          "0.5.0",
+          "0.12.0",
           "The framework-free core: sessions, passwords, one-time tokens, throttling and flows, with two-factor, membership and invitations as subpaths."
         ],
         [
           "auth-redis",
-          "0.5.0",
+          "0.12.0",
           "Session, counter, two-factor and membership stores on ioredis."
         ],
         [
           "auth-prisma",
-          "0.5.0",
+          "0.12.0",
           "Prisma 7 user, token, two-factor and membership stores, plus the schema to merge."
         ],
         [
           "auth-nestjs",
-          "0.5.0",
+          "0.12.0",
           "A closed-by-default session guard, CSRF middleware, decorators and trust-proxy setup."
         ],
         [
           "auth-trpc",
-          "0.5.0",
+          "0.12.0",
           "Session context, guarded procedures, CSRF on mutations and safe error mapping."
         ]
       ]
@@ -127,7 +123,7 @@
       "name": "harness",
       "promise": "Hold a repo to its own rules.",
       "what": "A check runner over a committed manifest, a lint-meta engine for whole-repo rules ESLint cannot reach, ready-made rules and zizmor, actionlint and gitleaks pinned to an exact version. Runs in any CI.",
-      "status": "0.6.0 on npm, zero runtime dependencies, no network",
+      "status": "0.9.0 on npm, zero runtime dependencies, no network",
       "state": "shipped",
       "install": "npx @noctcore/harness check",
       "links": [
@@ -144,7 +140,7 @@
       "packages": [
         [
           "harness",
-          "0.6.0",
+          "0.9.0",
           "harness check runs the manifest, harness lint-meta the whole-repo rules, harness catalog documents them."
         ]
       ]
@@ -154,7 +150,7 @@
       "mark": "eslint-plugins",
       "name": "eslint-plugins",
       "promise": "Catch bugs that compile.",
-      "what": "Fifteen focused plugins, a shared utils package and a catalog of whole-repo lint-meta rules, for architecture, contract, data-integrity and safety problems generic linters cannot see.",
+      "what": "Sixteen focused plugins, a shared utils package and a catalog of whole-repo lint-meta rules, for architecture, contract, data-integrity and safety problems generic linters cannot see.",
       "status": "Shipped: flat config, ESLint 9+, each plugin versioned on its own",
       "state": "shipped",
       "install": "npm i -D @noctcore/eslint-plugin-code-quality @typescript-eslint/parser",
@@ -176,87 +172,92 @@
       "packages": [
         [
           "eslint-plugin-code-quality",
-          "1.0.0",
+          "1.0.1",
           "Guard clauses, comment and test hygiene, deterministic time."
         ],
         [
           "eslint-plugin-async-safety",
-          "1.0.0",
+          "1.0.1",
           "Fetch timeouts, AbortSignal forwarding, async races."
         ],
         [
           "eslint-plugin-contracts",
-          "1.1.0",
+          "1.2.1",
           "IO boundaries, error taxonomy, schema naming, env access, money."
         ],
         [
           "eslint-plugin-security",
-          "1.0.0",
+          "1.2.0",
           "Shell injection, path traversal, SSRF, open redirect, XSS."
         ],
         [
           "eslint-plugin-observability",
-          "1.0.0",
+          "1.1.0",
           "Structured logs, no sensitive fields, no lost error detail."
         ],
         [
           "eslint-plugin-react",
-          "1.1.0",
+          "1.2.0",
           "Prop drilling, state colocation, effect safety, web storage."
         ],
         [
           "eslint-plugin-rsc",
-          "0.1.3",
+          "0.1.4",
           "Server Components: navigation errors that must not be swallowed."
         ],
         [
           "eslint-plugin-llm",
-          "0.1.3",
+          "0.1.4",
           "LLM output treated as untrusted input before a sink."
         ],
         [
           "eslint-plugin-nestjs",
-          "0.2.0",
+          "0.4.0",
           "Queue jobs keyed against retries, schedules with a time zone."
         ],
         [
           "eslint-plugin-query",
-          "0.2.0",
+          "0.3.1",
           "TanStack Query and tRPC cache correctness."
         ],
         [
           "eslint-plugin-electron",
-          "0.1.0",
+          "0.2.0",
           "Renderer isolation flags, IPC sender checks, one shell module."
         ],
         [
           "eslint-plugin-dates",
-          "0.1.0",
+          "0.1.1",
           "Calendar days read in one zone, date-only parsing."
         ],
         [
           "eslint-plugin-prisma",
-          "1.0.0",
+          "1.0.1",
           "Tenancy, soft-delete, raw SQL and transaction guardrails."
         ],
         [
           "eslint-plugin-architecture",
-          "1.1.0",
+          "1.1.1",
           "Folder per component, barrels, feature boundaries."
         ],
         [
           "eslint-plugin-monorepo",
-          "1.0.0",
+          "1.0.1",
           "Workspace package boundaries and exports-aware imports."
         ],
         [
+          "eslint-plugin-three",
+          "0.1.0",
+          "Capped pixel ratio, disposed GPU resources, no per-frame allocations."
+        ],
+        [
           "lint-meta-rules",
-          "1.1.0",
+          "1.3.0",
           "Whole-repo rules ESLint cannot reach, run by harness lint-meta."
         ],
         [
           "eslint-utils",
-          "0.2.0",
+          "0.3.0",
           "The rule creator and AST helpers the plugins are built on."
         ]
       ]

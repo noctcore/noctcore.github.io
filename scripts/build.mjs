@@ -125,7 +125,7 @@ const families = data.families
 /* ---------- head ---------- */
 const title = 'noctcore: governed autonomy for software teams';
 const description =
-  `noctcore builds local-first, open source tools for working with coding agents: two desktop apps and ${total} npm packages for lint rules, repo checks, authentication, background jobs and showcase images. Agents write the code; structure, review gates and safety stay in human hands.`;
+  `noctcore builds local-first, open source tools for working with coding agents: two apps and ${total} npm packages for lint rules, repo checks, authentication, background jobs and showcase images. Agents write the code; structure, review gates and safety stay in human hands.`;
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -220,7 +220,7 @@ ${inline ? `<style>${css}</style>` : `<link rel="stylesheet" href="${css}">`}
       <p class="eyebrow">Local first / Open source / MIT</p>
       <h1>Autonomy,<br>governed.</h1>
       <p class="sub">Agents write the code. Every change still passes a gate.</p>
-      <p class="lead">noctcore is a small family of open source developer tools for working with coding agents: two desktop apps and ${total} npm packages. Agents write most of the code; the structure, the review gates and the safety rules stay in human hands, on your machine, in files you can read.</p>
+      <p class="lead">noctcore is a small family of open source developer tools for working with coding agents: two apps and ${total} npm packages. Agents write most of the code; the structure, the review gates and the safety rules stay in human hands, on your machine, in files you can read.</p>
       <p class="cta"><a class="btn btn-solid" href="#libraries">Browse the libraries</a><a class="btn" href="#gates">Follow a change</a></p>
       <div class="cmd cmd-hero"><span class="cmd-p" aria-hidden="true">$</span><code>npx @noctcore/harness check</code><button class="copy" type="button" data-copy="npx @noctcore/harness check" aria-label="Copy: npx @noctcore/harness check">Copy</button></div>
       <p class="cmd-note">Run a repo's own checks in any CI. Zero runtime dependencies, no network, no account.</p>
@@ -283,7 +283,7 @@ ${inline ? `<style>${css}</style>` : `<link rel="stylesheet" href="${css}">`}
   <div class="wrap">
     <div class="sec-head sec-head-row">
       <p class="eyebrow">Apps</p>
-      <h2 id="apps-h">Two desktop apps for running agents.</h2>
+      <h2 id="apps-h">Two apps for running agents, one archived.</h2>
     </div>
     <div class="app-grid">${apps}</div>
   </div>
@@ -297,7 +297,7 @@ ${inline ? `<style>${css}</style>` : `<link rel="stylesheet" href="${css}">`}
       <p>Every package is MIT licensed and published to npm under <code>@noctcore</code> with provenance, through npm trusted publishing. Versions as of ${esc(new Date(data.checked).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}.</p>
     </div>
     <nav class="jump" aria-label="Jump to a family">${data.families.map((f) => `<a href="#lib-${f.id}">${flatMark(f.mark, 14)}<span>${esc(f.name)}</span><span class="jump-n">${f.packages.length}</span></a>`).join('')}</nav>
-    <p class="legend" aria-label="Status key">${[['shipped', 'shipped'], ['active', 'active development'], ['preview', 'preview'], ['maintenance', 'maintenance']].map(([s, l]) => `<span class="item">${stateGlyph(s)}${l}</span>`).join('')}</p>
+    <p class="legend" aria-label="Status key">${[['shipped', 'shipped'], ['archived', 'archived'], ['preview', 'preview'], ['maintenance', 'maintenance']].map(([s, l]) => `<span class="item">${stateGlyph(s)}${l}</span>`).join('')}</p>
     <div class="families">${families}</div>
   </div>
 </section>

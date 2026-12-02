@@ -295,6 +295,7 @@ text { font-family: var(--mono); }
 .state-active { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--acc); margin: 0 4px; }
 .state-preview { border: 2px solid var(--acc); box-shadow: inset 4px 0 0 var(--acc); }
 .state-maintenance { border: 2px solid var(--sec); }
+.state-archived { border: 2px dashed var(--sec); }
 .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
 .jump a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 14.5px; }
 .jump a:hover { border-color: var(--acc); }
@@ -312,11 +313,11 @@ text { font-family: var(--mono); }
 .app-head { align-self: end; }
 .app .links { align-self: end; }
 .app + .app { padding-left: clamp(24px, 4vw, 64px); border-left: 1px solid var(--line); }
-.app-active { padding-right: clamp(24px, 4vw, 64px); }
-.app.app-maintenance h3 { font-size: clamp(30px, 3vw, 40px); }
-.app-maintenance .btn-solid { background: none; color: var(--fg); border-color: var(--line); }
-.app-maintenance .btn-solid:hover { border-color: var(--acc); }
-.app.app-active h3 { font-size: clamp(40px, 4.6vw, 64px); }
+.app:first-child { padding-right: clamp(24px, 4vw, 64px); }
+.app.app-maintenance h3, .app.app-archived h3 { font-size: clamp(30px, 3vw, 40px); }
+.app-maintenance .btn-solid, .app-archived .btn-solid { background: none; color: var(--fg); border-color: var(--line); }
+.app-maintenance .btn-solid:hover, .app-archived .btn-solid:hover { border-color: var(--acc); }
+.app.app-maintenance:first-child h3 { font-size: clamp(40px, 4.6vw, 64px); }
 .app-head { display: grid; gap: 12px; }
 .app h3 { font-size: clamp(34px, 3.6vw, 48px); letter-spacing: -.035em; line-height: 1; }
 .app-what { font-size: 20px; line-height: 1.45; font-weight: 550; max-width: 36ch; }
@@ -424,7 +425,7 @@ text { font-family: var(--mono); }
   .hero-grid, .why-grid, .app-grid, .family, .pr-list { grid-template-columns: 1fr; }
   .hero-mark { max-width: 520px; margin: 8px 0 0; }
   .app + .app { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 28px; }
-  .app-active { padding-right: 0; }
+  .app:first-child { padding-right: 0; }
   .fam-id { position: static; }
   .pr-list li + li { border-left: 0; border-top: 1px solid var(--line); }
   .why-body { padding-top: 0; }
